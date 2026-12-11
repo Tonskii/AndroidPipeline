@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Default screen margins, per the Android Design guidelines. -->
+    <dimen name="activity_horizontal_margin">16dp</dimen>
+    <dimen name="activity_vertical_margin">16dp</dimen>
+
+    <dimen name="general_dip_00">0dp</dimen>
+    <dimen name="general_dip_01">1dp</dimen>
+    <dimen name="general_dip_02">2dp</dimen>
+    <dimen name="general_dip_03">3dp</dimen>
+    <dimen name="general_dip_04">4dp</dimen>
+    <dimen name="general_dip_05">5dp</dimen>
+    <dimen name="general_dip_06">6dp</dimen>
+    <dimen name="general_dip_07">7dp</dimen>
+    <dimen name="general_dip_08">8dp</dimen>
+    <dimen name="general_dip_09">9dp</dimen>
+    <dimen name="general_dip_10">10dp</dimen>
+    <dimen name="general_dip_15">15dp</dimen>
+    <dimen name="general_dip_20">20dp</dimen>
+    <dimen name="general_dip_25">25dp</dimen>
+    <dimen name="general_dip_30">30dp</dimen>
+
+    <string name="weight_25_percent">0.25</string>
+    <string name="weight_33_percent">0.33</string>
+
+    <string name="weight_10_percent">0.1</string>
+    <string name="weight_20_percent">0.2</string>
+    <string name="weight_30_percent">0.3</string>
+    <string name="weight_40_percent">0.4</string>
+    <string name="weight_50_percent">0.5</string>
+    <string name="weight_60_percent">0.6</string>
+    <string name="weight_70_percent">0.7</string>
+    <string name="weight_80_percent">0.8</string>
+    <string name="weight_90_percent">0.9</string>
+
+</resources>

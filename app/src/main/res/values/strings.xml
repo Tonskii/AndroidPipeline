@@ -1,0 +1,40 @@
+<resources>
+    <string name="app_name">EasyReader</string>
+
+    <string name="DATA_EMPTY">[ni podatka]</string>
+    <string name="str_text_nazaj">Nazaj</string>
+
+    <!-- Login activity -->
+    <string name="str_text_prijava">Prijava</string>
+    <string name="str_text_registracija">Registracija</string>
+    <string name="str_text_zapomni_uporabnika">Zapomni si uporabnika</string>
+    <string name="str_hint_ime_priimek">Ime in priimek</string>
+    <string name="str_hint_email">Email</string>
+    <string name="str_hint_uporabnik">Uporabniško ime</string>
+    <string name="str_hint_geslo">Geslo</string>
+    <string name="str_hint_geslo_ponovno">Ponovite geslo</string>
+
+    <string name="share_pref_key_zapomni_uporabnika">share_pref_key_zapomni_uporabnika</string>
+    <string name="share_pref_key_uporabnisko_ime">share_pref_key_uporabnisko_ime</string>
+
+    <!-- Main screen activity-->
+    <string name="str_text_profil">Profil</string>
+    <string name="str_text_info">Info</string>
+    <string name="str_text_kamera_vnos">Vnos s kamero</string>
+    <string name="str_text_rocni_vnos">Ročni vnos</string>
+    <string name="str_text_odjava">Odjava</string>
+    <string name="str_text_pozdrav">Pozdravljen, %1$s!</string>
+
+    <!-- Sporočila o napakah -->
+    <string name="err_vnesite_ime_priimek">Vnesite ime in priimek!</string>
+    <string name="err_vnesite_email">Vnesite email!</string>
+    <string name="err_neveljaven_email">Neveljaven email naslov!</string>
+    <string name="err_vnesite_uporabnisko_ime">Vnesite uporabniško ime!</string>
+    <string name="err_vnesite_geslo">Vnesite geslo!</string>
+    <string name="err_ponovite_geslo">Ponovite geslo!</string>
+    <string name="err_gesli_nista_enaki">Gesli nista enaki</string>
+    <string name="err_uporabnik_obstaja">Uporabniško ime je že zasedeno!</string>
+    <string name="err_napacna_prijava">Napačno uporabniško ime ali geslo!</string>
+
+
+</resources>

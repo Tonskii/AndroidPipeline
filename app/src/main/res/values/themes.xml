@@ -1,0 +1,90 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- general icons -->
+    <attr name="icon_action_new" fromat="reference"/>
+    <attr name="ic_camera" fromat="reference"/>
+    <attr name="icon_action_about" fromat="reference"/>
+    <attr name="icon_action_accept" fromat="reference"/>
+    <attr name="icon_action_back" fromat="reference"/>
+    <attr name="icon_action_camera" fromat="reference"/>
+    <attr name="icon_action_cancel" fromat="reference"/>
+    <attr name="icon_action_collapse" fromat="reference"/>
+    <attr name="icon_action_copy" fromat="reference"/>
+    <attr name="icon_action_discard" fromat="reference"/>
+    <attr name="icon_action_download" fromat="reference"/>
+    <attr name="icon_action_edit" fromat="reference"/>
+    <attr name="icon_action_expand" fromat="reference"/>
+    <attr name="icon_action_forward" fromat="reference"/>
+    <attr name="icon_action_go_to_today" fromat="reference"/>
+    <attr name="icon_action_locked" fromat="reference"/>
+    <attr name="icon_action_new_picture" fromat="reference"/>
+    <attr name="icon_action_next_item" fromat="reference"/>
+    <attr name="icon_action_picture" fromat="reference"/>
+    <attr name="icon_action_previous_item" fromat="reference"/>
+    <attr name="icon_action_refresh" fromat="reference"/>
+    <attr name="icon_action_save" fromat="reference"/>
+    <attr name="icon_action_search" fromat="reference"/>
+    <attr name="icon_action_select_all" fromat="reference"/>
+    <attr name="icon_action_settings" fromat="reference"/>
+    <!-- user icons -->
+    <attr name="icon_action_person" fromat="reference"/>
+    <attr name="icon_action_accounts" fromat="reference"/>
+    <!-- locations IC's -->
+    <attr name="icon_action_directions" fromat="reference"/>
+    <attr name="icon_action_location_found" fromat="reference"/>
+    <attr name="icon_action_location_off" fromat="reference"/>
+    <attr name="icon_action_location_searching" fromat="reference"/>
+    <attr name="icon_action_map" fromat="reference"/>
+    <attr name="icon_action_place" fromat="reference"/>
+    <attr name="icon_action_web_site" fromat="reference"/>
+    <!-- bluetooth -->
+    <attr name="icon_action_bluetooth" fromat="reference"/>
+
+    <!-- Base application theme. -->
+    <style name="Theme.EasyReader" parent="Theme.MaterialComponents.DayNight.DarkActionBar">
+        <!-- Primary brand color. -->
+        <item name="colorPrimary">@color/main_blue</item>
+        <item name="colorPrimaryVariant">@color/main_blue_variant</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <!-- Secondary brand color. -->
+        <item name="colorSecondary">@color/light_grey</item>
+        <item name="colorSecondaryVariant">@color/light_grey_variant</item>
+        <item name="colorOnSecondary">@color/black</item>
+        <!-- Status bar color. -->
+        <item name="android:statusBarColor">?attr/colorPrimaryVariant</item>
+        <!-- Customize your theme here. -->
+    </style>
+
+    <!--  za Opise pred vnosnimi polji -->
+    <style name="komStyle_Text">
+        <item name="android:textSize">12sp</item>
+    </style>
+
+    <!-- za gumbe -->
+    <style name="komStyle_Button">
+        <item name="android:textSize">12sp</item>
+    </style>
+
+    <!-- za podatke manj pomembne narave -->
+    <style name="komStyle_Text_Info">
+        <item name="android:textSize">10sp</item>
+    </style>
+
+    <style name="komStyle_Title">
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <style name="kom_text_xlarge">
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <style name="kom_text_xxxlarge">
+        <item name="android:textSize">30sp</item>
+    </style>
+
+    <style name="kom_hint_fix" parent="Widget.MaterialComponents.TextInputLayout.FilledBox">
+        <item name="hintTextColor">@color/light_grey</item>
+        <item name="colorControlActivated">@color/light_grey</item>
+    </style>
+
+</resources>
