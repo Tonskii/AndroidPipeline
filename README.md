@@ -54,6 +54,7 @@ uspešno ustvari drugega uporabnika.
 - Neuspešna prijava poleg toasta prikaže napako pod geslom in geslo počisti.
 - Gumb *Nazaj* na registraciji in uspešna registracija zapreta aktivnost (prej se je na sklad dodajala nova `LoginActivity`).
 - Splash screen se po preusmeritvi zapre; po prijavi se zapre `LoginActivity`.
+- **Glavni meni se je ob odprtju sesul** (`InflateException`): atributi `?attr/icon_action_*` v `themes.xml` niso imeli dodeljenih ikon (in so bili deklarirani z napačnim `fromat`). Napako so odkrili UI testi TC1 in TC3; tema zdaj ikone dodeli.
 - Glavni meni: dodan pozdrav uporabnika in gumb **Odjava**.
 - `EasyReader` Application razred je registriran v manifestu.
 - Obrazca za prijavo in registracijo sta v `ScrollView` (dostopnost na manjših zaslonih).
