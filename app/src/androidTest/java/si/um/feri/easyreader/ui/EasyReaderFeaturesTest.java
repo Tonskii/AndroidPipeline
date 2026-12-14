@@ -206,7 +206,7 @@ public class EasyReaderFeaturesTest {
         onView(withId(R.id.rvVnosi)).check(matches(atPosition(1, hasDescendant(withText(EAN13_B)))));
         onView(withId(R.id.rvVnosi)).check(matches(atPosition(2, hasDescendant(withText(EAN13)))));
         onView(withId(R.id.rvVnosi)).check(matches(atPosition(2, hasDescendant(withText(
-                str(R.string.str_text_vnos_kolicina, 5)))));
+                str(R.string.str_text_vnos_kolicina, 5))))));
         onView(withId(R.id.tvPovzetek)).check(matches(withText(str(R.string.str_text_povzetek, 3, 8))));
         onView(withText(EAN8_TUJ)).check(doesNotExist());
 
