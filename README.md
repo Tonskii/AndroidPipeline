@@ -28,7 +28,7 @@ EAN kod, zgodovina vnosov, profil) z avtomatiziranim funkcionalnim testiranjem v
 ## Pipeline (`.github/workflows/android-ci.yml`)
 
 1. **build** – validacija Gradle wrapperja, `assembleDebug`, `testDebugUnitTest`, `lintDebug`; APK in poročila se shranijo kot artefakti.
-2. **ui-tests** – za vsak API nivo zažene emulator (z AVD cache) in `connectedDebugAndroidTest`. Če se emulator ob zagonu odklopi (občasno pri API 24), se korak samodejno ponovi enkrat; prava napaka v testu pade tudi v drugem poskusu.
+2. **ui-tests** – za vsak API nivo zažene emulator (vsakič na novo, brez posnetka) in `connectedDebugAndroidTest`. Če se emulator ob zagonu odklopi (občasno pri API 24), se korak samodejno ponovi enkrat; prava napaka v testu pade tudi v drugem poskusu.
 
 Sproži se ob `push` / `pull_request` na `main` in ročno (*Run workflow*).
 

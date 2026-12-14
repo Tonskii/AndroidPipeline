@@ -93,28 +93,7 @@ jobs:
       - name: Gradle (cache)
         uses: gradle/actions/setup-gradle@v4
 
-      - name: AVD cache
-        uses: actions/cache@v4
-        id: avd-cache
-        with:
-          path: |
-            ~/.android/avd/*
-            ~/.android/adb*
-          key: avd-${{ matrix.api-level }}-google_apis-x86_64-pixel_5
-
-      - name: Ustvari AVD snapshot (samo ob prvem zagonu)
-        if: steps.avd-cache.outputs.cache-hit != 'true'
-        uses: reactivecircus/android-emulator-runner@v2
-        with:
-          api-level: ${{ matrix.api-level }}
-          target: google_apis
-          arch: x86_64
-          profile: pixel_5
-          force-avd-creation: false
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
-          disable-animations: false
-          script: echo "AVD snapshot ustvarjen."
-
+      # Emulator se zažene brez posnetka (cold boot) – posnetki iz predpomnilnika so povzročali "device offline".
       # Starejši emulatorji (npr. API 24) se v CI občasno odklopijo že ob zagonu ("device offline").
       # Zato korak ob neuspehu ponovimo enkrat. Prava napaka v testih pade tudi v drugem poskusu.
       - name: Zaženi Espresso teste na emulatorju
@@ -126,10 +105,15 @@ jobs:
           target: google_apis
           arch: x86_64
           profile: pixel_5
-          force-avd-creation: false
-          emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          emulator-options: -no-snapshot -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           disable-animations: true
           script: ./gradlew --stacktrace connectedDebugAndroidTest
+
+      - name: Ponastavi adb pred ponovnim poskusom
+        if: steps.ui-run-1.outcome == 'failure'
+        run: |
+          $ANDROID_HOME/platform-tools/adb kill-server || true
+          sleep 5
 
       - name: Zaženi Espresso teste na emulatorju (ponovni poskus)
         if: steps.ui-run-1.outcome == 'failure'
@@ -139,8 +123,7 @@ jobs:
           target: google_apis
           arch: x86_64
           profile: pixel_5
-          force-avd-creation: false
-          emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          emulator-options: -no-snapshot -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           disable-animations: true
           script: ./gradlew --stacktrace connectedDebugAndroidTest
 
