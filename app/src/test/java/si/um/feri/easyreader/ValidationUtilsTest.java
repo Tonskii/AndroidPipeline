@@ -43,4 +43,15 @@ public class ValidationUtilsTest {
         assertFalse(ValidationUtils.isValidEmail("janez@um"));
         assertFalse(ValidationUtils.isValidEmail("janez novak@um.si"));
     }
+
+    @Test
+    public void isStrongPassword_zahteva_dolzino_crko_in_stevilko() {
+        assertTrue(ValidationUtils.isStrongPassword("Geslo1"));
+        assertTrue(ValidationUtils.isStrongPassword("Skrivnost123!"));
+        assertFalse(ValidationUtils.isStrongPassword(null));
+        assertFalse(ValidationUtils.isStrongPassword("Ges1"));        // prekratko
+        assertFalse(ValidationUtils.isStrongPassword("samocrke"));    // brez številke
+        assertFalse(ValidationUtils.isStrongPassword("12345678"));    // brez črke
+        assertFalse(ValidationUtils.isStrongPassword("Geslo 123"));   // presledek
+    }
 }

@@ -2,9 +2,12 @@ package si.um.feri.easyreader.ui;
 
 import android.app.Activity;
 import android.content.Context;
+import android.content.Intent;
 import android.view.View;
 
 import androidx.preference.PreferenceManager;
+import androidx.recyclerview.widget.RecyclerView;
+import androidx.test.core.app.ActivityScenario;
 import androidx.test.espresso.matcher.BoundedMatcher;
 import androidx.test.platform.app.InstrumentationRegistry;
 import androidx.test.runner.lifecycle.ActivityLifecycleMonitorRegistry;
@@ -20,7 +23,12 @@ import java.util.Collection;
 import java.util.EnumSet;
 import java.util.List;
 
+import si.um.feri.easyreader.activities.MainScreenActivity;
 import si.um.feri.easyreader.database.EasyReaderDatabase;
+import si.um.feri.easyreader.database.model.dao.VnosDao;
+import si.um.feri.easyreader.database.model.tables.ERVnos;
+import si.um.feri.easyreader.utils.BarcodeUtils;
+import si.um.feri.easyreader.utils.Constants;
 import si.um.feri.easyreader.database.model.dao.RefeDao;
 import si.um.feri.easyreader.database.model.tables.ERRefe;
 
@@ -46,9 +54,61 @@ final class TestHelpers {
 
     /** Pobriše vse uporabnike in nastavitve, da je vsak test neodvisen od prejšnjih. */
     static void resetAppState() {
-        dao().deleteAllRefe();
+        // Briše vnose in uporabnike
+        EasyReaderDatabase.getInstance(ctx()).deleteAllFromRoom();
         // Aplikacija uporablja android.preference.PreferenceManager – ista datoteka kot androidx različica
         PreferenceManager.getDefaultSharedPreferences(ctx()).edit().clear().commit();
+    }
+
+    static VnosDao vnosDao() {
+        return EasyReaderDatabase.getInstance(ctx()).vnosDao();
+    }
+
+    static void seedVnos(String username, String koda, int kolicina, String opomba, long cas) {
+        String tip = BarcodeUtils.typeOf(koda);
+        if (tip == null) {
+            throw new IllegalArgumentException("Neveljavna testna koda: " + koda);
+        }
+        vnosDao().insert(new ERVnos(username, koda, tip, kolicina, opomba, cas));
+    }
+
+    /** Odpre glavni meni neposredno za podanega uporabnika (brez prijave prek UI). */
+    static ActivityScenario<MainScreenActivity> launchMainFor(String username) {
+        Intent intent = new Intent(ctx(), MainScreenActivity.class);
+        intent.putExtra(Constants.EXTRA_UPORABNIK, username);
+        return ActivityScenario.launch(intent);
+    }
+
+    /** Preveri število elementov v RecyclerView. */
+    static Matcher<View> hasItemCount(final int expected) {
+        return new BoundedMatcher<View, RecyclerView>(RecyclerView.class) {
+            @Override
+            public void describeTo(Description description) {
+                description.appendText("RecyclerView s številom elementov: " + expected);
+            }
+
+            @Override
+            protected boolean matchesSafely(RecyclerView rv) {
+                return rv.getAdapter() != null && rv.getAdapter().getItemCount() == expected;
+            }
+        };
+    }
+
+    /** Preveri, da element RecyclerView na danem mestu ustreza matcherju (npr. vsebuje besedilo). */
+    static Matcher<View> atPosition(final int position, final Matcher<View> itemMatcher) {
+        return new BoundedMatcher<View, RecyclerView>(RecyclerView.class) {
+            @Override
+            public void describeTo(Description description) {
+                description.appendText("element na mestu " + position + ": ");
+                itemMatcher.describeTo(description);
+            }
+
+            @Override
+            protected boolean matchesSafely(RecyclerView rv) {
+                RecyclerView.ViewHolder holder = rv.findViewHolderForAdapterPosition(position);
+                return holder != null && itemMatcher.matches(holder.itemView);
+            }
+        };
     }
 
     static void seedUser(String username, String fullName, String password, String email) {

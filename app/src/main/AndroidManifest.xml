@@ -55,6 +55,27 @@
             android:screenOrientation="portrait">
         </activity>
 
+        <activity
+            android:name=".activities.ManualInputActivity"
+            android:exported="false"
+            android:parentActivityName=".activities.MainScreenActivity"
+            android:screenOrientation="portrait">
+        </activity>
+
+        <activity
+            android:name=".activities.HistoryActivity"
+            android:exported="false"
+            android:parentActivityName=".activities.MainScreenActivity"
+            android:screenOrientation="portrait">
+        </activity>
+
+        <activity
+            android:name=".activities.ProfileActivity"
+            android:exported="false"
+            android:parentActivityName=".activities.MainScreenActivity"
+            android:screenOrientation="portrait">
+        </activity>
+
     </application>
 
 </manifest>

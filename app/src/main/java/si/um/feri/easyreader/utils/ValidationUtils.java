@@ -27,4 +27,35 @@ public final class ValidationUtils {
     public static boolean isValidEmail(CharSequence email) {
         return !isBlank(email) && EMAIL_PATTERN.matcher(email.toString().trim()).matches();
     }
+
+    /** Najmanjša dovoljena dolžina gesla. */
+    public static final int MIN_PASSWORD_LENGTH = 6;
+
+    /**
+     * Močno geslo: vsaj {@link #MIN_PASSWORD_LENGTH} znakov, vsaj ena črka in vsaj ena številka,
+     * brez presledkov.
+     */
+    public static boolean isStrongPassword(CharSequence password) {
+        if (password == null) {
+            return false;
+        }
+        String p = password.toString();
+        if (p.length() < MIN_PASSWORD_LENGTH) {
+            return false;
+        }
+        boolean hasLetter = false;
+        boolean hasDigit = false;
+        for (int i = 0; i < p.length(); i++) {
+            char c = p.charAt(i);
+            if (Character.isWhitespace(c)) {
+                return false;
+            }
+            if (Character.isLetter(c)) {
+                hasLetter = true;
+            } else if (Character.isDigit(c)) {
+                hasDigit = true;
+            }
+        }
+        return hasLetter && hasDigit;
+    }
 }

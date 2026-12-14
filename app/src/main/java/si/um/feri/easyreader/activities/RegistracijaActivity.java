@@ -140,6 +140,11 @@ public class RegistracijaActivity extends AppCompatActivity {
         sPassword = ValidationUtils.trimmed(etPassword.getText());
         sPasswordRepeat = ValidationUtils.trimmed(etPasswordRepeat.getText());
 
+        if (!ValidationUtils.isStrongPassword(sPassword)) {
+            showFieldError(tilPassword, etPassword, R.string.err_sibko_geslo);
+            return;
+        }
+
         if (!Objects.equals(sPassword, sPasswordRepeat)) {
             tilPassword.setError(getString(R.string.err_gesli_nista_enaki));
             showFieldError(tilPasswordRepeat, etPasswordRepeat, R.string.err_gesli_nista_enaki);

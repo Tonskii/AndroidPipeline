@@ -28,6 +28,9 @@ public class Constants {
     public static final String TRUE = "1";
     public static final String FALSE = "0";
     public static final String STRING_EMPTY = "";
+
+    /** Intent extra z uporabniškim imenom prijavljenega uporabnika (seja). */
+    public static final String EXTRA_UPORABNIK = "extra_uporabnik";
     public static final int INVALID_VALUE = -1;
 
     public static final String fileDTFormat = "yyyyMMdd_HHmmss";

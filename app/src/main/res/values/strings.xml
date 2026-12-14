@@ -37,4 +37,54 @@
     <string name="err_napacna_prijava">Napačno uporabniško ime ali geslo!</string>
 
 
+
+    <!-- Glavni meni -->
+    <string name="str_text_zgodovina">Zgodovina vnosov</string>
+    <string name="str_text_kamera_ni_na_voljo">Skeniranje s kamero bo na voljo v naslednji verziji.</string>
+    <string name="str_text_info_vsebina">EasyReader %1$s\nAplikacija za evidenco črtnih kod (EAN-8, EAN-13).</string>
+
+    <!-- Ročni vnos -->
+    <string name="str_title_rocni_vnos">Ročni vnos kode</string>
+    <string name="str_hint_koda">Črtna koda (EAN-8 ali EAN-13)</string>
+    <string name="str_hint_opomba">Opomba (neobvezno)</string>
+    <string name="str_text_kolicina">Količina</string>
+    <string name="str_text_shrani">Shrani</string>
+    <string name="str_text_tip_kode">Vrsta kode: %1$s</string>
+    <string name="str_text_tip_neznan">Vrsta kode: –</string>
+    <string name="str_text_kolicina_minus">Zmanjšaj količino</string>
+    <string name="str_text_kolicina_plus">Povečaj količino</string>
+    <string name="msg_vnos_shranjen">Shranjeno: %1$s (%2$d kos)</string>
+    <string name="msg_vnos_zdruzen">Koda že obstaja – količina povečana na %1$d</string>
+    <string name="err_vnesite_kodo">Vnesite črtno kodo!</string>
+    <string name="err_koda_samo_stevke">Koda lahko vsebuje samo številke!</string>
+    <string name="err_koda_dolzina">Koda mora imeti 8 ali 13 številk!</string>
+    <string name="err_koda_kontrolna">Neveljavna kontrolna števka!</string>
+    <string name="err_kolicina_max">Največja skupna količina je %1$d!</string>
+
+    <!-- Zgodovina -->
+    <string name="str_hint_iskanje">Iskanje po kodi ali opombi</string>
+    <string name="str_text_ni_vnosov">Ni vnosov.</string>
+    <string name="str_text_ni_zadetkov">Ni zadetkov za iskanje.</string>
+    <string name="str_text_povzetek">Vnosov: %1$d · Skupaj kosov: %2$d</string>
+    <string name="str_text_vnos_kolicina">%1$d kos</string>
+    <string name="str_text_izbrisi">Izbriši</string>
+    <string name="str_desc_izbrisi_vnos">Izbriši %1$s</string>
+    <string name="str_text_preklici">Prekliči</string>
+    <string name="str_title_izbrisi_vnos">Izbriši vnos?</string>
+    <string name="str_text_izbrisi_vnos_vprasanje">Vnos %1$s bo trajno izbrisan.</string>
+
+    <!-- Profil -->
+    <string name="str_title_profil">Moj profil</string>
+    <string name="str_text_osebni_podatki">Osebni podatki</string>
+    <string name="str_text_shrani_podatke">Shrani podatke</string>
+    <string name="str_text_menjava_gesla">Menjava gesla</string>
+    <string name="str_hint_trenutno_geslo">Trenutno geslo</string>
+    <string name="str_hint_novo_geslo">Novo geslo</string>
+    <string name="str_hint_novo_geslo_ponovno">Ponovite novo geslo</string>
+    <string name="str_text_spremeni_geslo">Spremeni geslo</string>
+    <string name="msg_podatki_shranjeni">Podatki so shranjeni.</string>
+    <string name="msg_geslo_spremenjeno">Geslo je spremenjeno.</string>
+    <string name="err_napacno_trenutno_geslo">Trenutno geslo ni pravilno!</string>
+    <string name="err_sibko_geslo">Geslo mora imeti vsaj 6 znakov, vsaj eno črko in eno številko!</string>
+    <string name="err_novo_geslo_enako">Novo geslo mora biti drugačno od trenutnega!</string>
 </resources>

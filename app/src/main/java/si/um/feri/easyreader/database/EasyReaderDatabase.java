@@ -10,9 +10,11 @@ import androidx.room.RoomDatabase;
 import androidx.sqlite.db.SupportSQLiteDatabase;
 
 import si.um.feri.easyreader.database.model.dao.RefeDao;
+import si.um.feri.easyreader.database.model.dao.VnosDao;
 import si.um.feri.easyreader.database.model.tables.ERRefe;
+import si.um.feri.easyreader.database.model.tables.ERVnos;
 
-@Database(entities = {ERRefe.class}, version = 1, exportSchema = false)
+@Database(entities = {ERRefe.class, ERVnos.class}, version = 2, exportSchema = false)
 public abstract class EasyReaderDatabase extends RoomDatabase {
     public static final String TAG = EasyReaderDatabase.class.getSimpleName();
 
@@ -20,6 +22,8 @@ public abstract class EasyReaderDatabase extends RoomDatabase {
     private static Context dbContext;
 
     public abstract RefeDao refeDao();
+
+    public abstract VnosDao vnosDao();
 
     public static synchronized EasyReaderDatabase getInstance(Context context) {
         dbContext = context.getApplicationContext();
@@ -43,6 +47,7 @@ public abstract class EasyReaderDatabase extends RoomDatabase {
     };
 
     public void deleteAllFromRoom() {
+        vnosDao().deleteAll();
         refeDao().deleteAllRefe();
     }
 

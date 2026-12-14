@@ -133,7 +133,7 @@ public class EasyReaderFunctionalTest {
 
     /**
      * Postopno preverimo vsa validacijska pravila registracije v pravilnem vrstnem redu:
-     * prazna polja, neveljaven email, uporabniško ime iz samih presledkov, neujemanje gesel in
+     * prazna polja, neveljaven email, uporabniško ime iz samih presledkov, šibko geslo, neujemanje gesel in
      * že zasedeno uporabniško ime. Dokler je obrazec neveljaven, se v bazo ne sme nič zapisati;
      * šele popravljen obrazec ustvari novega uporabnika.
      */
@@ -168,7 +168,17 @@ public class EasyReaderFunctionalTest {
         onView(withId(R.id.tilUsername))
                 .check(matches(hasInputError(str(R.string.err_vnesite_uporabnisko_ime))));
 
-        // d) Gesli se ne ujemata
+        // d) Šibko geslo (manj kot 6 znakov, brez številke)
+        onView(withId(R.id.etUsername)).perform(scrollTo(), replaceText("  obstojeci "));
+        onView(withId(R.id.etPassword)).perform(scrollTo(), replaceText("abc"));
+        onView(withId(R.id.etPasswordRepeat)).perform(scrollTo(), replaceText("abc"));
+        closeSoftKeyboard();
+        onView(withId(R.id.bRegister)).perform(scrollTo(), click());
+        onView(withId(R.id.tilUsername)).check(matches(hasNoInputError()));
+        onView(withId(R.id.tilPassword))
+                .check(matches(hasInputError(str(R.string.err_sibko_geslo))));
+
+        // e) Gesli se ne ujemata
         onView(withId(R.id.etUsername)).perform(scrollTo(), replaceText("  obstojeci "));
         onView(withId(R.id.etPassword)).perform(scrollTo(), replaceText("Geslo123"));
         onView(withId(R.id.etPasswordRepeat)).perform(scrollTo(), replaceText("Geslo124"));
@@ -179,7 +189,7 @@ public class EasyReaderFunctionalTest {
         onView(withId(R.id.tilPasswordRepeat))
                 .check(matches(hasInputError(str(R.string.err_gesli_nista_enaki))));
 
-        // e) Gesli se ujemata, a uporabniško ime (po obrezovanju) že obstaja
+        // f) Gesli se ujemata, a uporabniško ime (po obrezovanju) že obstaja
         onView(withId(R.id.etPasswordRepeat)).perform(scrollTo(), replaceText("Geslo123"));
         closeSoftKeyboard();
         onView(withId(R.id.bRegister)).perform(scrollTo(), click());
@@ -192,7 +202,7 @@ public class EasyReaderFunctionalTest {
         assertEquals(1, dao().countRefe());
         assertEquals("Staro123", dao().getReferentByUsername("obstojeci").getGesl());
 
-        // f) Popravljeno uporabniško ime -> uspešna registracija in vrnitev na prijavo
+        // g) Popravljeno uporabniško ime -> uspešna registracija in vrnitev na prijavo
         onView(withId(R.id.etUsername)).perform(scrollTo(), replaceText("akovac"));
         closeSoftKeyboard();
         onView(withId(R.id.bRegister)).perform(scrollTo(), click());

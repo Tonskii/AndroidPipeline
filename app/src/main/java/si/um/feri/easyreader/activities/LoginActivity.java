@@ -24,6 +24,7 @@ import java.util.concurrent.ExecutionException;
 import si.um.feri.easyreader.R;
 import si.um.feri.easyreader.database.EasyReaderDatabase;
 import si.um.feri.easyreader.database.model.tables.ERRefe;
+import si.um.feri.easyreader.utils.Constants;
 import si.um.feri.easyreader.utils.ValidationUtils;
 
 public class LoginActivity extends AppCompatActivity implements CompoundButton.OnCheckedChangeListener{
@@ -139,7 +140,7 @@ public class LoginActivity extends AppCompatActivity implements CompoundButton.O
                 }
 
                 Intent intent = new Intent(LoginActivity.this, MainScreenActivity.class);
-                intent.putExtra(MainScreenActivity.EXTRA_IME_PRIIMEK, checkUser.getRefenazv());
+                intent.putExtra(Constants.EXTRA_UPORABNIK, checkUser.getRefe());
                 startActivity(intent);
                 finish();
 

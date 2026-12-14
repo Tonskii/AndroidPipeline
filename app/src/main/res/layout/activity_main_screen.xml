@@ -57,7 +57,7 @@
                 android:id="@+id/bCamera"
                 style="@style/Widget.MaterialComponents.Button"
                 android:layout_width="230dp"
-                android:layout_height="100dp"
+                android:layout_height="80dp"
                 android:layout_marginTop="@dimen/general_dip_10"
                 android:layout_marginBottom="@dimen/general_dip_10"
                 android:textSize="16sp"
@@ -75,11 +75,29 @@
                 android:id="@+id/bInput"
                 style="@style/Widget.MaterialComponents.Button"
                 android:layout_width="230dp"
-                android:layout_height="100dp"
+                android:layout_height="80dp"
                 android:layout_marginTop="@dimen/general_dip_10"
                 android:layout_marginBottom="@dimen/general_dip_10"
                 android:textSize="16sp"
                 android:text="@string/str_text_rocni_vnos" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/bZgodovina"
+                style="@style/Widget.MaterialComponents.Button"
+                android:layout_width="230dp"
+                android:layout_height="80dp"
+                android:layout_marginTop="@dimen/general_dip_10"
+                android:layout_marginBottom="@dimen/general_dip_10"
+                android:textSize="16sp"
+                android:text="@string/str_text_zgodovina" />
 
         </LinearLayout>
 
