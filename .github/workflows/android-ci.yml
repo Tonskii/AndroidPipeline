@@ -115,7 +115,24 @@ jobs:
           disable-animations: false
           script: echo "AVD snapshot ustvarjen."
 
+      # Starejši emulatorji (npr. API 24) se v CI občasno odklopijo že ob zagonu ("device offline").
+      # Zato korak ob neuspehu ponovimo enkrat. Prava napaka v testih pade tudi v drugem poskusu.
       - name: Zaženi Espresso teste na emulatorju
+        id: ui-run-1
+        continue-on-error: true
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api-level }}
+          target: google_apis
+          arch: x86_64
+          profile: pixel_5
+          force-avd-creation: false
+          emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          disable-animations: true
+          script: ./gradlew --stacktrace connectedDebugAndroidTest
+
+      - name: Zaženi Espresso teste na emulatorju (ponovni poskus)
+        if: steps.ui-run-1.outcome == 'failure'
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: ${{ matrix.api-level }}
